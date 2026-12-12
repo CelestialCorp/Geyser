@@ -57,13 +57,13 @@ jobs:
           replace_once(
               "Geyser-26.4/core/src/main/java/org/geysermc/geyser/registry/java/JavaRegistries.java",
               '    public static final JavaRegistryKey<RegistryUnit> BLOCK_TRANSFORMER = create("block_transformer");',
-              '    public static final JavaRegistryKey<RegistryUnit> BLOCK_TRANSFORMER = create("block_transformer");\\n'
+              '    public static final JavaRegistryKey<RegistryUnit> BLOCK_TRANSFORMER = create("block_transformer");\n'
               '    public static final JavaRegistryKey<RegistryUnit> DISPENSE_BEHAVIOR = create("dispense_behavior");'
           )
           replace_once(
               "Geyser-26.4/core/src/main/java/org/geysermc/geyser/registry/java/reader/JavaRegistryReaders.java",
               "        register(JavaRegistries.BLOCK_TRANSFORMER, JavaRegistryReader.UNIT);",
-              "        register(JavaRegistries.BLOCK_TRANSFORMER, JavaRegistryReader.UNIT);\\n"
+              "        register(JavaRegistries.BLOCK_TRANSFORMER, JavaRegistryReader.UNIT);\n"
               "        register(JavaRegistries.DISPENSE_BEHAVIOR, JavaRegistryReader.UNIT);"
           )
           replace_once(
