@@ -48,7 +48,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: GeyserMC/Floodgate
-          ref: 81b65ccb766bf8024858ebf3eefa6974056aecc5
+          ref: ecd8c4a414bf552a35672f45d957c8f59c72d023
           path: Floodgate
           submodules: recursive
 
@@ -80,7 +80,7 @@ jobs:
             echo "Mappings commit: 2e7e7ac94e2ad4d202cc2f89f4a117347b3513ee"
             echo "Cloud-Minecraft commit: 67120fc53605f57a6f0621a8a259497c8dd79dc3"
             echo "Floodgate repository: GeyserMC/Floodgate"
-            echo "Floodgate commit: 81b65ccb766bf8024858ebf3eefa6974056aecc5"
+            echo "Floodgate commit: ecd8c4a414bf552a35672f45d957c8f59c72d023"
             echo "Target server: Paper 26.4"
           } > BUILD-INFO.txt
 
