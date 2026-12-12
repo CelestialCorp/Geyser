@@ -1,4 +1,4 @@
-name: Build Geyser + Floodgate
+name: Build Geyser 26.4 + Floodgate
 
 on:
   workflow_dispatch:
@@ -6,26 +6,28 @@ on:
     branches:
       - compat/paper-26.4-ci
     paths:
-      - "**"
-      - "!README.md"
+      - ".github/workflows/build-crossplay.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: crossplay-build-${{ github.ref }}
+  group: geyser-26.4-crossplay-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
-    name: Compile plugins
+    name: Build Paper 26.4 plugins
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
-      - name: Checkout Geyser and submodules
+      - name: Checkout integrated Geyser 26.4 source
         uses: actions/checkout@v4
         with:
+          repository: DeGrinch/Geyser
+          ref: 4336630641fb72eac4f37b8093c10bb1240b7cbe
+          path: Geyser-26.4
           submodules: recursive
 
       - name: Set up Java 25 for Geyser
@@ -38,14 +40,15 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Geyser
-        run: ./gradlew --no-daemon build
+      - name: Build Geyser-Spigot for Paper 26.4
+        working-directory: Geyser-26.4
+        run: ./gradlew --no-daemon :spigot:shadowJar
 
       - name: Checkout Floodgate source
         uses: actions/checkout@v4
         with:
           repository: GeyserMC/Floodgate
-          ref: master
+          ref: 81b65ccb766bf8024858ebf3eefa6974056aecc5
           path: Floodgate
           submodules: recursive
 
@@ -54,18 +57,32 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
 
-      - name: Build Floodgate
+      - name: Build Floodgate-Spigot
         working-directory: Floodgate
-        run: ./gradlew --no-daemon build
+        run: ./gradlew --no-daemon :spigot:shadowJar
+
+      - name: Record source revisions
+        shell: bash
+        run: |
+          {
+            echo "Geyser repository: DeGrinch/Geyser"
+            echo "Geyser commit: 4336630641fb72eac4f37b8093c10bb1240b7cbe"
+            echo "MCProtocolLib commit: 16324ad22c8e4bdbd420400ff813d7ad485f51d2"
+            echo "Mappings commit: 2e7e7ac94e2ad4d202cc2f89f4a117347b3513ee"
+            echo "Cloud-Minecraft commit: 67120fc53605f57a6f0621a8a259497c8dd79dc3"
+            echo "Floodgate repository: GeyserMC/Floodgate"
+            echo "Floodgate commit: 81b65ccb766bf8024858ebf3eefa6974056aecc5"
+            echo "Target server: Paper 26.4"
+          } > BUILD-INFO.txt
 
       - name: Upload Geyser and Floodgate JARs
         uses: actions/upload-artifact@v4
         with:
-          name: geyser-floodgate-paper-crossplay
+          name: geyser-paper-26.4-floodgate
           if-no-files-found: error
           retention-days: 14
           path: |
-            bootstrap/spigot/build/libs/Geyser-Spigot.jar
+            Geyser-26.4/bootstrap/spigot/build/libs/Geyser-Spigot.jar
             Floodgate/spigot/build/libs/floodgate-spigot.jar
+            BUILD-INFO.txt
