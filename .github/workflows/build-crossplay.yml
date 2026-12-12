@@ -52,7 +52,13 @@ jobs:
           path: Floodgate
           submodules: recursive
 
-      - name: Set up Java 17 for Floodgate
+      - name: Set up Java 8 toolchain for Floodgate
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "8"
+
+      - name: Set up Java 17 for Floodgate build
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -60,6 +66,8 @@ jobs:
 
       - name: Build Floodgate-Spigot
         working-directory: Floodgate
+        env:
+          ORG_GRADLE_JAVA_INSTALLATIONS_FROM_ENV: JAVA_HOME_8_X64
         run: ./gradlew --no-daemon :spigot:shadowJar
 
       - name: Record source revisions
